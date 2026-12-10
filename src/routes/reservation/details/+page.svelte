@@ -123,7 +123,10 @@
         />
       </div>
       <fieldset class="space-y-4">
-        <legend class="mb-4">5. 填寫基本資料</legend>
+        <legend class="mb-4">
+          5. 填寫基本資料
+          <span class="block">請用測試資料，送出後會顯示預約資訊。</span>
+        </legend>
         <div class="grid grid-cols-2 gap-2">
           <div class="field">
             <label for="booking-name">姓名</label><input
@@ -200,7 +203,6 @@
         </div>
       </fieldset>
       <Button type="submit" class="-mt-0.5 w-full text-xl" disabled={submitting}>送出</Button>
-      <p class="-mt-6 text-sm">此表單供作業示範，請使用測試資料。送出後會顯示預約資訊。</p>
     </form>
   {:else}
     <div class="shell mt-8 max-w-87.5 rounded-card bg-sand p-6 text-center text-brand">
@@ -212,7 +214,7 @@
 
 <style>
   .details-page {
-    padding-bottom: 60px;
+    padding-bottom: 88px;
   }
   .date-field {
     gap: 7px;
@@ -225,12 +227,12 @@
   }
   @media (min-width: 768px) {
     .details-page {
-      padding-bottom: 52px;
+      padding-bottom: 80px;
     }
   }
   @media (min-width: 1024px) {
     .details-page {
-      padding-bottom: 76px;
+      padding-bottom: 104px;
     }
   }
   input[type='radio'],
