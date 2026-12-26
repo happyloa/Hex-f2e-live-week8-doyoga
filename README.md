@@ -2,7 +2,7 @@
 
 六角學院切版直播班第八週作業。依 Adobe XD 設計稿製作瑜珈教室官網，包含桌機、平板和手機版，可以查課程、看課表並走完預約流程。
 
-[線上展示](https://hex-f2e-live-week8-doyoga.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/ddcefee3-3028-48a2-8840-4d3ba00e8807-889d/screen/c0ededf0-68d6-462d-ba14-acf05aaff801/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-yoga) · [UI Kit](https://hex-f2e-live-week8-doyoga.piafyoyo06.workers.dev/design-system)
+[線上展示](https://hex-f2e-live-week8-doyoga.piafyoyo06.workers.dev/) · [Adobe XD 設計稿](https://xd.adobe.com/view/ddcefee3-3028-48a2-8840-4d3ba00e8807-889d/screen/c0ededf0-68d6-462d-ba14-acf05aaff801/) · [課程素材](https://github.com/hexschool/2022-web-layout-training/tree/main/week8-yoga) · [UI Kit](https://hex-f2e-live-week8-doyoga.piafyoyo06.workers.dev/ui-kit)
 
 ## 功能特色
 
@@ -37,7 +37,7 @@
 | `/reservation` | 預約第一步：選擇方案與課程階級 |
 | `/reservation/details` | 預約第二步：填寫資料。未選方案時的提示為設計稿外補做 |
 | `/reservation/complete` | 預約第三步：預約資訊。沒有資料時的提示為設計稿外補做 |
-| `/design-system` | 色彩、字型、圖示與共用元件（設計稿外補做） |
+| `/ui-kit` | 色彩、字型、圖示、共用元件與設計資源（設計稿外補做） |
 | 其他網址 | 404 頁面（設計稿外補做） |
 
 平板與手機版的主選單、課程搜尋沒有結果的畫面也不在設計稿中，同為補做。

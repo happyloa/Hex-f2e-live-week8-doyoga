@@ -32,18 +32,24 @@
     { name: 'check', label: '完成' },
     { name: 'star', label: '評分' },
   ] as const;
+
+  const resources = [
+    { label: 'Google Fonts Icons', href: 'https://fonts.google.com/icons' },
+    { label: 'Noto Sans TC', href: 'https://fonts.google.com/specimen/Noto+Sans+TC' },
+    { label: 'Unsplash Yoga', href: 'https://unsplash.com/collections/m1zSnirv51w/yoga' },
+  ];
 </script>
 
 <svelte:head>
-  <title>設計系統｜DOYOGA</title><meta
+  <title>UI Kit｜DOYOGA</title><meta
     name="description"
-    content="DOYOGA 設計系統的色彩、字型和共用元件。"
+    content="DOYOGA 網站的色彩、字型、圖示、共用元件與設計資源。"
   />
 </svelte:head>
 
 <div class="shell page-space max-w-230 space-y-10">
   <div class="text-center">
-    <PageHeading title="DOYOGA 設計系統" class="mb-2!" />
+    <PageHeading title="DOYOGA UI Kit" class="mb-2!" />
     <p>整理網站共用的色彩、字型、圖示和元件。</p>
   </div>
   <section aria-labelledby="palette-title">
@@ -133,5 +139,13 @@
         </select>
       </div>
     </div>
+  </section>
+  <section aria-labelledby="resources-title">
+    <h2 class="mb-4 text-lead font-medium" id="resources-title">設計資源</h2>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      {#each resources as resource (resource.href)}
+        <li><a class="underline underline-offset-4 hover:text-brand" href={resource.href}>{resource.label}</a></li>
+      {/each}
+    </ul>
   </section>
 </div>
