@@ -101,8 +101,8 @@
             required></textarea>
         </div>
         <div class="flex items-center justify-end gap-4 md:mt-2">
-          {#if sent}<p class="text-sm" role="status">已完成回饋表單示範。</p>{/if}
-          <Button type="submit" class="min-h-9! px-[11px]! py-[5px]!">送出</Button>
+          {#if sent}<p class="text-sm text-brand-dark" role="status">示範已送出，內容不會保留。</p>{/if}
+          <Button type="submit" class="shrink-0 min-h-9! px-[11px]! py-[5px]!">送出</Button>
         </div>
       </form>
     </section>

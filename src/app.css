@@ -43,11 +43,14 @@
 }
 
 @layer base {
-  /* A modal locks scrolling. The border takes the scrollbar's place, so the page does not shift. */
+  html {
+    --scrollbar-gap: 0px;
+  }
+  /* A modal locks scrolling. The padding takes the scrollbar's place, so the page does not shift. */
   html:has(dialog:modal) {
     --scrollbar-gap: var(--scrollbar-width);
     overflow: hidden;
-    border-right: var(--scrollbar-gap) solid var(--color-sand);
+    padding-right: var(--scrollbar-gap);
   }
 
   @media (forced-colors: none) {
@@ -62,7 +65,7 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    @apply flex min-h-dvh flex-col bg-paper font-sans text-ink antialiased;
     line-height: 1.5;
   }
   h1,
@@ -100,6 +103,11 @@
   .shell {
     width: min(var(--layout-width), 100% - 2 * var(--layout-gutter));
     margin-inline: auto;
+  }
+  /* A full-width band also covers the place of the hidden scrollbar. */
+  .bleed {
+    margin-right: calc(-1 * var(--scrollbar-gap));
+    padding-right: var(--scrollbar-gap);
   }
   .page-space {
     padding-block: var(--page-space) 6.5rem;
@@ -257,7 +265,7 @@
   ::backdrop {
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0s !important;
   }
   [data-reveal='waiting'] {
     opacity: 1;

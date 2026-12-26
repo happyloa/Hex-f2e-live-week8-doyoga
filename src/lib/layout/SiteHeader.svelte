@@ -31,7 +31,7 @@
 </script>
 
 <svelte:window onresize={closeOnDesktop} />
-<header class="bg-sand">
+<header class="bleed bg-sand">
   <div class="shell relative flex h-20 items-center justify-between">
     <a href="/" class="self-start pt-[25px] md:pt-7" aria-label="DOYOGA 首頁">
       <img src="/images/shared/logo.webp" width="96" height="31" alt="DOYOGA" />

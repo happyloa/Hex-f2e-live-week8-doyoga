@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { goto } from '$app/navigation';
+  import { beforeNavigate, goto } from '$app/navigation';
   import { page } from '$app/state';
   import { aerialDescription, courseNotes, courses, featuredCourse, findCourse, levels } from '#lib/content.ts';
   import CourseCard from '#lib/course/CourseCard.svelte';
@@ -14,8 +14,10 @@
   let searchInput = $state('');
   let query = $state('');
   let level = $state('');
+  let searchField: HTMLInputElement;
   let courseId = $state<string | null>(null);
   let opener: HTMLElement | undefined;
+  let retry: ReturnType<typeof setTimeout>;
   const selected = $derived(findCourse(courseId));
   const unknownCourse = $derived(courseId !== null && !selected);
 
@@ -45,12 +47,21 @@
     void goto(anchor.href, { reset: false });
   }
 
+  beforeNavigate(() => clearTimeout(retry));
+
+  function leaveCourse() {
+    void goto('/course', { reset: false, replace: true });
+  }
+
   function closeCourse() {
     const trigger = opener;
     opener = undefined;
     if (page.url.searchParams.has('course')) {
-      if (trigger) history.back();
-      else void goto('/course', { reset: false, replace: true });
+      if (trigger) {
+        history.back();
+        // The browser may drop this step when Forward is pressed at the same moment.
+        retry = setTimeout(leaveCourse, 300);
+      } else leaveCourse();
     }
     trigger?.focus({ preventScroll: true });
   }
@@ -66,7 +77,7 @@
 <div class="shell pt-[var(--page-space)] pb-12 md:pb-18 lg:pb-16">
   <PageHeading title="課程介紹" class="font-normal max-lg:mb-6" />
   {#if unknownCourse}
-    <div class="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-card bg-sand px-4 py-3 text-brand">
+    <div class="mb-6 flex flex-wrap items-center justify-between gap-2 rounded-card bg-sand px-4 py-3 text-brand-dark">
       <p role="status">找不到這堂課程，可以從下方查看其他課程。</p>
       <a href="/course" class="underline underline-offset-4">查看全部課程</a>
     </div>
@@ -105,11 +116,12 @@
   </section>
 </div>
 
-<div class="@container bg-rose py-5">
+<div class="bleed @container bg-rose py-5">
   <form class="shell search-form" role="search" onsubmit={search}>
     <label for="search-course" class="sr-only">搜尋課程</label>
     <div class="flex min-w-0">
       <input
+        bind:this={searchField}
         id="search-course"
         class="control min-w-0 rounded-r-none! [&:placeholder-shown::-webkit-search-cancel-button]:hidden"
         type="search"
@@ -142,15 +154,16 @@
         {#each filtered as course (course.id)}<CourseCard {course} onclick={openCourse} />{/each}
       </div>
     {:else}
-      <div class="rounded-card bg-sand p-8 text-center text-brand">
+      <div class="rounded-card bg-sand p-8 text-center text-brand-dark">
         <p class="text-lead">找不到符合條件的課程</p>
         <p class="mb-4 mt-1">試試其他關鍵字，或查看全部課程。</p>
         <Button
-          variant="outline"
+          variant="dark"
           onclick={() => {
             searchInput = '';
             query = '';
             level = '';
+            searchField.focus();
           }}
         >
           清除篩選

@@ -18,8 +18,8 @@
 
 <a class="skip-link" href="#main-content">跳至主要內容</a>
 <SiteHeader />
-<main id="main-content" tabindex="-1" bind:this={main}>{@render children()}</main>
+<main id="main-content" class="grow" tabindex="-1" bind:this={main}>{@render children()}</main>
 <SiteFooter />
-<div class="fixed top-1/2 right-[calc(1.25rem+var(--scrollbar-gap,0px))] z-10 hidden -translate-y-1/2 text-[2.5rem] text-brand xl:block">
+<div class="fixed top-1/2 right-[calc(1.25rem+var(--scrollbar-gap))] z-10 hidden -translate-y-1/2 text-[2.5rem] text-brand xl:block">
   <SocialLinks class="flex-col gap-4" />
 </div>

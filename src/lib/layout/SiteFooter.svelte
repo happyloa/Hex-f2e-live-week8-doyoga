@@ -10,8 +10,8 @@
   }
 </script>
 
-<footer class="bg-brand text-white">
-  <div class="border-b border-white">
+<footer class="bleed bg-brand text-white">
+  <div class="bleed border-b border-white">
     <div class="shell signup">
       <h2 class="text-2xl/9 text-white md:text-section md:font-medium lg:pt-px">現在訂閱，獲得課程優惠碼！</h2>
       <form class="signup-form" onsubmit={subscribe}>
@@ -35,7 +35,7 @@
             訂閱
           </button>
         </div>
-        {#if subscribed}<p class="mt-2 text-sm" role="status">已完成訂閱示範。</p>{/if}
+        {#if subscribed}<p class="mt-2 text-sm" role="status">示範已送出，不會寄出信件。</p>{/if}
       </form>
     </div>
   </div>

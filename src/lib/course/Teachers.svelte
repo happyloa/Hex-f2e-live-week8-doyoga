@@ -6,7 +6,7 @@
 </script>
 
 <section
-  class="teacher-section border-t border-brand"
+  class="teacher-section bleed border-t border-brand"
   aria-labelledby="course-teachers"
   {@attach reveal}
 >
@@ -66,7 +66,10 @@
     .teacher-track {
       display: flex;
       gap: 30px;
-      width: calc(100% + max(var(--layout-gutter), (100vw - var(--layout-width)) / 2));
+      width: calc(
+        100% + max(var(--layout-gutter), (100vw - var(--layout-width)) / 2) + var(--scrollbar-gap)
+      );
+      padding-right: var(--scrollbar-gap);
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scrollbar-width: none;

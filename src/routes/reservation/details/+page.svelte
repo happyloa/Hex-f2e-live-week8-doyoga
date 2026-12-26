@@ -19,7 +19,7 @@
   let { data }: PageProps = $props();
   const selection = $derived(data.selection);
   const course = $derived(findCourse(selection?.course));
-  let phoneError = $state('');
+  let phoneError = $state(false);
   let nameError = $state('');
   let phoneInput = $state<HTMLInputElement>();
   let nameInput = $state<HTMLInputElement>();
@@ -38,7 +38,7 @@
       return;
     }
     if (!/^09\d{8}$/.test(phone)) {
-      phoneError = '請輸入有效的台灣手機號碼，例如 0912-345-678。';
+      phoneError = true;
       phoneInput?.focus();
       return;
     }
@@ -60,7 +60,12 @@
   }
 </script>
 
-<svelte:head><title>填寫預約資料｜DOYOGA</title></svelte:head>
+<svelte:head>
+  <title>填寫預約資料｜DOYOGA</title><meta
+    name="description"
+    content="填寫 DOYOGA 瑜珈預約的上課日期及基本資料。"
+  />
+</svelte:head>
 
 <div class="details-page page-space">
   <BookingSteps
@@ -190,21 +195,22 @@
             placeholder="0912-345-678"
             autocomplete="tel"
             required
-            aria-invalid={Boolean(phoneError)}
+            aria-invalid={phoneError}
             aria-describedby={phoneError ? 'phone-error' : undefined}
             oninput={() => {
-              phoneError = '';
+              phoneError = false;
             }}
           />{#if phoneError}<p class="field-error" id="phone-error" role="alert">
-              {phoneError}
+              請輸入有效的台灣手機號碼，例如 <span class="whitespace-nowrap">0912-345-678</span>。
             </p>{/if}
         </div>
       </fieldset>
       <Button type="submit" class="w-full text-lead" disabled={submitting}>送出</Button>
     </form>
   {:else}
-    <div class="shell mt-8 max-w-87.5 rounded-card bg-sand p-6 text-center text-brand">
-      <p class="mb-4">請先選擇方案與課程階級。</p>
+    <div class="shell mt-8 max-w-87.5 rounded-card bg-sand p-6 text-center text-brand-dark">
+      <h2 class="text-lead text-brand-dark">還沒有選擇方案</h2>
+      <p class="mt-1 mb-4">請先選擇方案與課程階級，再填寫資料。</p>
       <Button href="/reservation" variant="dark">選擇方案</Button>
     </div>
   {/if}

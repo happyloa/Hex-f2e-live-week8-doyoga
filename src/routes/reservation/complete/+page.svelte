@@ -10,7 +10,12 @@
   const course = $derived(findCourse(receipt?.selection.course));
 </script>
 
-<svelte:head><title>預約完成｜DOYOGA</title></svelte:head>
+<svelte:head>
+  <title>{receipt ? '預約完成' : '預約資訊'}｜DOYOGA</title><meta
+    name="description"
+    content="查看 DOYOGA 瑜珈預約資訊及上課注意事項。"
+  />
+</svelte:head>
 
 <div class="pt-[var(--page-space)] pb-22 md:pb-20 lg:pb-26">
   <BookingSteps
@@ -52,9 +57,10 @@
       </div>
     </div>
   {:else}
-    <div class="shell max-w-87.5 rounded-card bg-sand p-6 text-center text-brand">
-      <p class="mb-4">目前沒有可顯示的預約資訊。</p>
-      <Button href="/reservation" variant="dark">返回預約</Button>
+    <div class="shell max-w-87.5 rounded-card bg-sand p-6 text-center text-brand-dark">
+      <h2 class="text-lead text-brand-dark">目前沒有預約資訊</h2>
+      <p class="mt-1 mb-4">重新整理後，預約資訊會清除。</p>
+      <Button href="/reservation" variant="dark">選擇方案</Button>
     </div>
   {/if}
 </div>
