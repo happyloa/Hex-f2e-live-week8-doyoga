@@ -1,6 +1,7 @@
 <script lang="ts">
-  import ArrowLeft from '@lucide/svelte/icons/arrow-left';
-  import ArrowRight from '@lucide/svelte/icons/arrow-right';
+  import { dragScroll } from './drag-scroll.ts';
+  import Icon from './Icon.svelte';
+
   let { track, label }: { track: HTMLElement | undefined; label: string } = $props();
 
   let atStart = $state(true);
@@ -30,6 +31,7 @@
       settleTimer = setTimeout(finish, 160);
     }
 
+    const stopDragging = dragScroll(element);
     const observer = new ResizeObserver(finish);
     observer.observe(element);
     element.addEventListener('scroll', onScroll, { passive: true });
@@ -39,6 +41,7 @@
     finish();
 
     return () => {
+      stopDragging();
       observer.disconnect();
       clearTimeout(settleTimer);
       element.removeEventListener('scroll', onScroll);
@@ -84,7 +87,7 @@
     aria-disabled={atStart}
     onclick={() => move(-1)}
   >
-    <ArrowLeft size={26} />
+    <Icon name="previous" size={40} />
   </button>
   <button
     class="icon-button"
@@ -93,13 +96,13 @@
     aria-disabled={atEnd}
     onclick={() => move(1)}
   >
-    <ArrowRight size={26} />
+    <Icon name="next" size={40} />
   </button>
 </div>
 
 <style>
   button[aria-disabled='true'] {
-    opacity: 0.45;
+    opacity: 0.3;
     cursor: default;
   }
 </style>

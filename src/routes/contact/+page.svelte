@@ -39,10 +39,10 @@
           fetchpriority="high"
         />
       </a>
-      <h2 class="mb-2 mt-6 text-2xl" id="location-heading">DOYOGA 教室位置</h2>
+      <h2 class="mb-2 mt-6 text-2xl/9" id="location-heading">DOYOGA 教室位置</h2>
       <p>{address}</p>
       <h3 class="mt-2">如何前往：</h3>
-      <ol class="list-inside list-decimal space-y-5">
+      <ol class="max-w-87.5 list-inside list-decimal space-y-6">
         <li>搭乘捷運：紅線到正義站 3 號出口，沿正義路方向至北信街交叉口即可。</li>
         <li>搭乘公車：搭這些公車都可以抵達正義站<br />24B　25　33　50　76　77　77區　100</li>
         <li>開車前往北信街 32 號，教室旁有專屬停車場可以使用。</li>
@@ -100,7 +100,7 @@
             maxlength="1500"
             required></textarea>
         </div>
-        <div class="flex items-center justify-end gap-4">
+        <div class="flex items-center justify-end gap-4 md:mt-2">
           {#if sent}<p class="text-sm" role="status">已完成回饋表單示範。</p>{/if}
           <Button type="submit" class="min-h-9! px-[11px]! py-[5px]!">送出</Button>
         </div>
@@ -115,7 +115,7 @@
   }
   .contact-layout {
     display: grid;
-    gap: 52px;
+    gap: 40px;
     align-items: start;
   }
   .map {
@@ -125,15 +125,16 @@
     padding: 32px 32px 24px;
   }
   .feedback input {
-    min-height: 36px;
-    padding-block: 6px;
+    min-height: 38px;
+    padding: 6px 15px;
   }
   @media (min-width: 768px) {
     .feedback {
-      padding-bottom: 40px;
+      padding-bottom: 32px;
     }
     .feedback input {
-      padding-block: 5px;
+      min-height: 36px;
+      padding: 5px 11px;
     }
   }
   @media (min-width: 768px) and (max-width: 1023px) {
@@ -143,7 +144,6 @@
     .contact-layout {
       max-width: 570px;
       margin-inline: auto;
-      gap: 100px;
     }
     .map {
       aspect-ratio: 570 / 323;

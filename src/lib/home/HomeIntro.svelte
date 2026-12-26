@@ -42,7 +42,7 @@
       <p>健身輕時尚</p>
       <h1 id="hero-heading" class="font-medium">DOYOGA，做你的瑜珈</h1>
       <p class="hero-caption">多給自己一點時間享受靜謐，傾聽內心的聲音。</p>
-      <div class="mt-4 flex flex-wrap gap-2 text-xl">
+      <div class="mt-4 flex flex-wrap gap-2 text-lead">
         <Button href="/reservation" variant="light">立即預約</Button>
         <Button href="/course">課程介紹</Button>
       </div>
@@ -70,7 +70,7 @@
           loading="lazy"
         />
         <div class="benefit-copy">
-          <h3 class="text-lead text-white">{benefit.title}</h3>
+          <h3 class="text-lead text-white md:max-lg:text-base">{benefit.title}</h3>
           <p class="mt-1">{benefit.text}</p>
         </div>
       </li>
@@ -169,8 +169,12 @@
     }
   }
   @media (max-width: 767px) {
+    .hero-copy h1 {
+      margin-block: 10px 2px;
+      line-height: 40px;
+    }
     .hero-copy > div {
-      margin-top: 38px;
+      margin-top: 28px;
     }
   }
 </style>

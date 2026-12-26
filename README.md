@@ -22,7 +22,14 @@ npm run dev
 - 預約 `/reservation` → 填寫資料 `/reservation/details` → 完成 `/reservation/complete`
 - 設計系統 `/design-system`
 
+平板與手機版的主選單是右側滑入的 off canvas。首頁、課程介紹、瑜珈空間和預約頁的輪播可用箭頭、觸控、滑鼠拖曳或鍵盤操作。課程詳情與主選單使用原生 `<dialog>`，可按 Esc 或點擊遮罩關閉。換頁淡入淡出與捲動進場動畫會依系統的「減少動態效果」設定停用。
+
 課表沿用設計稿的 2021 年 7 月資料。預約、訂閱與聯絡表單皆為前端示範，請使用測試資料。預約摘要會在重新整理後清除。
+
+## 套件版本
+
+- TypeScript 7 透過 `@sveltejs/ts-content-mapper` 檢查 `.svelte` 檔，設定在 `tsconfig.json` 的 `contentMappers`。
+- `@sveltejs/adapter-cloudflare` 停在 9.x。10.x 改讀 `cloudflare.config.ts`，不再使用 `wrangler.jsonc`，升級時需一併調整 Workers Builds 的部署指令。
 
 ## 部署
 

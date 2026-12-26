@@ -17,11 +17,11 @@
     {
       title: 'C、D 個人訓練室',
       image: 'practice-room',
-      description: '開放時間：每週一至週五 09:00～17:00',
+      description: '開放時間：每週一至週五 09:00~17:00',
     },
-    { title: '淋浴間', image: 'showers', description: '開放時間：每週一至週日 09:00～21:30' },
+    { title: '淋浴間', image: 'showers', description: '開放時間：每週一至週日 09:00~21:30' },
     { title: '器材出租', image: 'equipment', description: '有租借需求請至櫃檯登記' },
-    { title: '交誼廳', image: 'social-room', description: '開放時間：每週一至週五 09:00～21:30' },
+    { title: '交誼廳', image: 'social-room', description: '開放時間：每週一至週五 09:00~21:30' },
   ] as const;
   const features = [
     '四間教室：A、B 團體課教室、C、D 個人訓練室。',
@@ -38,12 +38,12 @@
   />
 </svelte:head>
 
-<div class="studio-page shell pt-[var(--page-space)] pb-10 lg:pb-16">
-  <PageHeading title="瑜珈空間" />
+<div class="shell pt-[var(--page-space)] pb-10 lg:pb-16">
+  <PageHeading title="瑜珈空間" class="max-md:mb-6 md:max-lg:font-normal" />
   <div class="studio-layout">
     <div class="room-gallery">
       {#each rooms as room, index (room.image)}
-        <figure class="room photo-frame" class:wide={index === 0} data-room={room.image}>
+        <figure class={['room photo-frame', { wide: index === 0 }]} data-room={room.image}>
           <Photo
             name={room.image}
             sizes={index === 0
@@ -54,15 +54,15 @@
             fetchpriority={index === 0 ? 'high' : undefined}
           />
           <figcaption>
-            <h2 class="text-section text-white md:max-lg:text-lead">{room.title}</h2>
+            <h2 class="text-section font-medium text-white md:max-lg:text-2xl/9 md:max-lg:font-normal">{room.title}</h2>
             <p>{room.description}</p>
           </figcaption>
         </figure>
       {/each}
     </div>
-    <aside class="rounded-card bg-sand p-6 text-brand lg:p-8">
-      <h2 class="mb-3 text-lead">DOYOGA 提供：</h2>
-      <ul class="mb-4 space-y-1">
+    <aside class="rounded-card bg-sand px-7.5 py-8 text-brand md:p-4 lg:p-8">
+      <h2 class="mb-4 text-lead">DOYOGA 提供：</h2>
+      <ul class="mb-3 space-y-1">
         {#each features as feature (feature)}<li>{feature}</li>{/each}
       </ul>
       <TextLink href="/reservation" label="立即預約" />
@@ -85,7 +85,7 @@
                 loading="lazy"
               />
             </div>
-            <h3 class="mt-2 text-lead">{course.title}</h3>
+            <h3 class="mt-2 text-lead font-medium">{course.title}</h3>
             <p>授課老師：{course.teacher}</p>
           </a>
         </li>
@@ -141,14 +141,8 @@
     height: 196px;
   }
   @media (max-width: 767px) {
-    .studio-page :global(.page-heading) {
-      margin-bottom: 24px;
-    }
     .studio-layout {
       gap: 32px;
-    }
-    .studio-layout aside {
-      min-height: 350px;
     }
   }
   @media (min-width: 768px) {
@@ -168,14 +162,16 @@
       height: 210px;
     }
     .room figcaption {
-      padding-inline: 16px;
+      padding: 44px 12px 12px;
     }
-    .recommend-track {
-      width: 100%;
-      gap: 30px;
+    .room.wide figcaption {
+      padding: 44px 24px 24px;
+    }
+    .room.wide p {
+      margin-top: 6px;
     }
     .recommend-track li {
-      flex-basis: calc((100% - 60px) / 3);
+      flex-basis: calc((100% - var(--layout-gutter) - 60px) / 3);
     }
     .recommendations {
       padding-block: 32px 12px;
@@ -196,7 +192,10 @@
       height: 350px;
     }
     .room figcaption {
-      padding-inline: 24px;
+      padding: 44px 24px 24px;
+    }
+    .room.wide p {
+      margin-top: 0;
     }
     .recommend-track {
       width: calc(100% + max(var(--layout-gutter), (100vw - var(--layout-width)) / 2));

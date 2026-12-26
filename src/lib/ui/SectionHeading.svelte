@@ -14,5 +14,5 @@
 
 <header class="text-center {classes}">
   <h2 {id} class="text-section font-medium">{title}</h2>
-  {#if subtitle}<p class="mt-1 text-lead text-muted">{subtitle}</p>{/if}
+  {#if subtitle}<p class="mt-1 text-lead text-brand">{subtitle}</p>{/if}
 </header>

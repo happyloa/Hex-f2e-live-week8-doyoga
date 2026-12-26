@@ -5,20 +5,20 @@
 
   let {
     plan,
-    booking = false,
     selected = false,
+    dark = false,
     priority = false,
     onclick,
   }: {
     plan: (typeof plans)[number];
-    booking?: boolean;
     selected?: boolean;
+    dark?: boolean;
     priority?: boolean;
     onclick?: () => void;
   } = $props();
 </script>
 
-<article class="plan-card {selected ? 'is-selected' : ''}">
+<article class={['plan-card', { 'is-selected': selected }]}>
   <div class="plan-photo">
     <Photo
       name={plan.image}
@@ -33,10 +33,10 @@
     <p class="mt-1 text-lead text-rose">{plan.price}</p>
     <p class="mt-2 mb-6 text-left text-brand">分基礎、中級、高級可以選擇。{plan.description}</p>
     <Button
-      href={booking ? undefined : `/reservation?plan=${plan.id}`}
+      href={onclick ? undefined : `/reservation?plan=${plan.id}`}
       {onclick}
-      class="mt-auto w-full text-xl"
-      variant={booking && !selected ? 'dark' : 'primary'}
+      class="mt-auto w-full text-lead"
+      variant={dark ? 'dark' : 'primary'}
     >
       選擇課程
     </Button>
@@ -45,17 +45,23 @@
 
 <style>
   .plan-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    outline: 1px solid var(--color-rose);
-    outline-offset: -1px;
     border-radius: var(--radius-card);
     min-height: 497px;
   }
-  .plan-card.is-selected {
-    outline: 3px solid var(--color-rose);
-    outline-offset: -3px;
+  .plan-card::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-rose);
+    border-radius: inherit;
+    content: '';
+    pointer-events: none;
+  }
+  .plan-card.is-selected::after {
+    border-width: 4px;
   }
   .plan-photo {
     position: relative;
@@ -86,7 +92,6 @@
     }
     .plan-body {
       text-align: left;
-      padding-block: 22px;
     }
   }
   @media (max-width: 1023px) {

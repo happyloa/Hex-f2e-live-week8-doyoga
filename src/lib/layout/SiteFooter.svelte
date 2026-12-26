@@ -11,14 +11,14 @@
 </script>
 
 <footer class="bg-brand text-white">
-  <div class="border-b border-white/70">
+  <div class="border-b border-white">
     <div class="shell signup">
-      <h2 class="text-white text-2xl md:text-section md:font-medium">現在訂閱，獲得課程優惠碼！</h2>
+      <h2 class="text-2xl/9 text-white md:text-section md:font-medium lg:pt-px">現在訂閱，獲得課程優惠碼！</h2>
       <form class="signup-form" onsubmit={subscribe}>
         <label class="sr-only" for="newsletter-email">輸入您的電子信箱</label>
         <div class="flex">
           <input
-            class="min-w-0 grow rounded-l-control bg-white px-4 text-lead text-ink placeholder:text-brand"
+            class="min-w-0 grow rounded-l-control bg-white px-4 text-lead text-ink placeholder:text-brand max-[359px]:px-3"
             id="newsletter-email"
             type="email"
             placeholder="輸入您的電子信箱"
@@ -29,7 +29,7 @@
             required
           />
           <button
-            class="h-[45px] shrink-0 whitespace-nowrap rounded-r-control bg-rose px-4 text-lead hover:bg-brand-dark"
+            class="h-[45px] shrink-0 whitespace-nowrap rounded-r-control bg-rose px-4 text-lead transition-colors duration-300 hover:bg-brand-dark"
             type="submit"
           >
             訂閱
@@ -40,10 +40,10 @@
     </div>
   </div>
   <div class="shell footer-content">
-    <a class="footer-logo" href="/" aria-label="DOYOGA 首頁">
+    <a class="h-7.75 justify-self-start" href="/" aria-label="DOYOGA 首頁">
       <img src="/images/shared/logo-white.webp" width="96" height="31" alt="DOYOGA" />
     </a>
-    <SocialLinks class="footer-social text-xl" />
+    <SocialLinks class="footer-social gap-3 pt-1.5 pr-0.5 text-xl" />
     <nav aria-label="頁尾選單" class="footer-nav font-light">
       {#each navigation as item (item.href)}<a href={item.href} class="hover:underline">
           {item.label}
@@ -57,8 +57,8 @@
   .signup {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding-block: 24px 25px;
+    gap: 8px;
+    padding-block: 24px;
   }
   .signup-form {
     width: min(100%, 350px);
@@ -83,15 +83,13 @@
   }
   @media (min-width: 768px) {
     .signup {
-      gap: 8px;
-      padding-block: 32px 31px;
+      padding-block: 32px;
     }
     .signup-form {
       width: min(100%, 330px);
     }
     .footer-content {
       grid-template-columns: 1fr auto 1fr;
-      min-height: 192px;
       padding-block: 32px;
     }
     .footer-content :global(.footer-social) {
@@ -105,7 +103,6 @@
   @media (min-width: 1024px) {
     .signup {
       flex-direction: row;
-      align-items: center;
       justify-content: space-between;
     }
     .signup-form {

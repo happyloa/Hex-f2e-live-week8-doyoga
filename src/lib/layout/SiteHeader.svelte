@@ -1,130 +1,138 @@
 <script lang="ts">
-  import X from '@lucide/svelte/icons/x';
   import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { navigation } from '#lib/content.ts';
+  import { lightDismiss, openModal } from '#lib/dialog.ts';
   import Button from '#lib/ui/Button.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
 
+  let menu: HTMLDialogElement;
   let open = $state(false);
-  let toggle: HTMLButtonElement;
-  afterNavigate(() => {
-    open = false;
-  });
+  const menuItems = [
+    ...navigation,
+    { href: '/reservation', label: '立即預約' },
+    { href: '/contact', label: '聯絡我們' },
+  ];
 
-  function closeOnEscape(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || !open) return;
-    open = false;
-    toggle.focus();
+  const current = (href: string) => (page.url.pathname === href ? 'page' : undefined);
+
+  function openMenu() {
+    openModal(menu);
+    open = true;
   }
+
+  function closeOnDesktop() {
+    if (open && matchMedia('(min-width: 1024px)').matches) menu.close();
+  }
+
+  afterNavigate(() => {
+    if (open) menu.close();
+  });
 </script>
 
-<svelte:window onkeydown={closeOnEscape} />
-<header class="relative z-20 bg-sand">
+<svelte:window onresize={closeOnDesktop} />
+<header class="bg-sand">
   <div class="shell relative flex h-20 items-center justify-between">
-    <a
-      href="/"
-      aria-label="DOYOGA 首頁"
-      onclick={() => {
-        open = false;
-      }}
-    >
+    <a href="/" class="self-start pt-[25px] md:pt-7" aria-label="DOYOGA 首頁">
       <img src="/images/shared/logo.webp" width="96" height="31" alt="DOYOGA" />
     </a>
-    <nav class="desktop-nav font-light" aria-label="主選單">
+    <nav
+      class="absolute left-1/2 hidden -translate-x-1/2 gap-8 font-light lg:flex"
+      aria-label="主選單"
+    >
       {#each navigation as item (item.href)}
-        <a href={item.href} aria-current={page.url.pathname === item.href ? 'page' : undefined}>
-          {item.label}
-        </a>
+        <a class="nav-link" href={item.href} aria-current={current(item.href)}>{item.label}</a>
       {/each}
     </nav>
-    <div class="desktop-actions gap-4">
-      <Button href="/reservation" variant="outline" class="rounded-full! border-rose! font-[350]">立即預約</Button>
-      <Button href="/contact" variant="outline" class="rounded-full! border-rose! font-[350]">聯絡我們</Button>
+    <div class="hidden gap-4 lg:flex">
+      <Button href="/reservation" variant="outline" class="rounded-card! border-brand/50! font-[350]">立即預約</Button>
+      <Button href="/contact" variant="outline" class="rounded-card! border-brand/50! font-[350]">聯絡我們</Button>
     </div>
     <button
-      class="header-toggle icon-button"
+      class="icon-button lg:hidden"
       type="button"
-      bind:this={toggle}
-      onclick={() => {
-        open = !open;
-      }}
-      aria-label={open ? '關閉主選單' : '開啟主選單'}
+      onclick={openMenu}
+      aria-label="開啟主選單"
+      aria-haspopup="dialog"
       aria-expanded={open}
-      aria-controls="mobile-navigation"
+      aria-controls="mobile-menu"
     >
-      {#if open}<X size={32} />{:else}<span class="menu-icon" aria-hidden="true"></span>{/if}
+      <Icon name="menu" size={44} />
     </button>
   </div>
-  <nav id="mobile-navigation" class="mobile-nav" aria-label="行動版主選單" hidden={!open}>
-    <div class="shell flex flex-col gap-2 py-4">
-      {#each [...navigation, { href: '/reservation', label: '立即預約' }, { href: '/contact', label: '聯絡我們' }] as item (item.href)}
-        <a
-          class="rounded px-3 py-2 hover:bg-white"
-          href={item.href}
-          aria-current={page.url.pathname === item.href ? 'page' : undefined}
-          onclick={() => {
-            open = false;
-          }}
-        >
-          {item.label}
-        </a>
-      {/each}
-    </div>
-  </nav>
 </header>
 
+<dialog
+  bind:this={menu}
+  id="mobile-menu"
+  class="menu bg-sand text-ink"
+  aria-label="主選單"
+  closedby="any"
+  onclose={() => {
+    open = false;
+  }}
+  {@attach lightDismiss}
+>
+  <form method="dialog" class="flex h-20 items-center justify-end">
+    <button class="icon-button" type="submit" aria-label="關閉主選單">
+      <Icon name="close" size={44} />
+    </button>
+  </form>
+  <nav class="grid gap-2" aria-label="行動版主選單">
+    {#each menuItems as item (item.href)}
+      <a
+        class="nav-link rounded-control px-4 py-3 hover:bg-paper aria-[current=page]:bg-paper"
+        href={item.href}
+        aria-current={current(item.href)}
+        onclick={() => menu.close()}
+      >
+        {item.label}
+      </a>
+    {/each}
+  </nav>
+</dialog>
+
 <style>
-  .desktop-nav,
-  .desktop-actions {
-    display: none;
+  .nav-link {
+    transition: color var(--motion-time) ease-out;
   }
-  .mobile-nav {
-    position: absolute;
-    inset-inline: 0;
-    background: var(--color-sand);
-    border-top: 1px solid var(--color-line);
-    box-shadow: var(--shadow-card);
-  }
-  .mobile-nav:not([hidden]) {
-    animation: menu-enter var(--motion-time) var(--ease-yoga) both;
-  }
-  @keyframes menu-enter {
-    from {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-  .header-toggle {
-    margin-right: 3px;
-  }
-  .menu-icon {
-    width: 34px;
-    height: 25px;
-    background: repeating-linear-gradient(to bottom, currentColor 0 4px, transparent 4px 7px);
-  }
-  nav a:hover {
+  .nav-link:hover {
     color: var(--color-brand-dark);
     text-decoration: underline;
     text-underline-offset: 6px;
   }
-  @media (min-width: 1024px) {
-    .desktop-nav {
-      display: flex;
-      gap: 32px;
-      position: absolute;
-      left: 50%;
-      translate: -50%;
+  .menu {
+    width: min(320px, 85vw);
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding-inline: var(--layout-gutter);
+    translate: 100%;
+    transition:
+      translate var(--motion-time) ease-out,
+      overlay var(--motion-time) allow-discrete,
+      display var(--motion-time) allow-discrete;
+  }
+  .menu::backdrop {
+    background: rgb(144 122 123 / 60%);
+    opacity: 0;
+    transition:
+      opacity var(--motion-time) ease-out,
+      overlay var(--motion-time) allow-discrete,
+      display var(--motion-time) allow-discrete;
+  }
+  .menu[open] {
+    translate: 0;
+  }
+  .menu[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .menu[open] {
+      translate: 100%;
     }
-    .desktop-actions {
-      display: flex;
-    }
-    .header-toggle,
-    .mobile-nav {
-      display: none;
+    .menu[open]::backdrop {
+      opacity: 0;
     }
   }
 </style>

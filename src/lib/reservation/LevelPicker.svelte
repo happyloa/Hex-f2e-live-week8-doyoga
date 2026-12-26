@@ -1,21 +1,21 @@
 <script lang="ts">
-  import CircleCheck from '@lucide/svelte/icons/circle-check';
   import { levels } from '#lib/content.ts';
   import type { LevelId } from '#lib/content.ts';
   import CarouselButtons from '#lib/ui/CarouselButtons.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
   let { selected, onchange }: { selected: LevelId; onchange: (id: LevelId) => void } = $props();
   let track: HTMLElement | undefined = $state();
 </script>
 
 <section class="level-section bg-brand text-white" aria-labelledby="level-heading">
   <div class="shell">
-    <h2 id="level-heading" class="mb-6 text-center text-section font-medium text-white lg:mb-8">
+    <h2 id="level-heading" class="mb-6 text-center text-section font-normal text-white lg:mb-8">
       選擇課程階級
     </h2>
     <fieldset class="level-track" bind:this={track}>
       <legend class="sr-only">課程階級</legend>
       {#each levels as level (level.id)}
-        <label class="level-card" class:active={selected === level.id}>
+        <label class={['level-card', { active: selected === level.id }]}>
           <input
             type="radio"
             class="sr-only"
@@ -24,14 +24,14 @@
             checked={selected === level.id}
             onchange={() => onchange(level.id)}
           />
-          <span class="flex items-start justify-between gap-1">
+          <span class="flex items-start justify-between">
             <span class="text-section font-medium">
               {level.name}
               {level.english}
             </span>
-            <CircleCheck size={32} class="check shrink-0" aria-hidden="true" />
+            <Icon name="check" size={40} class="check" />
           </span>
-          <span class="mb-3 mt-1 flex flex-wrap items-center gap-2">
+          <span class="mb-4 flex flex-wrap items-center gap-2">
             {level.courses}<span class="course-chip bg-brand!">60 min</span>
           </span>
           <span class="flex flex-col gap-1">
@@ -60,12 +60,12 @@
     min-width: 0;
     min-height: 215px;
     padding: 20px;
-    border: 3px solid transparent;
+    border: 4px solid transparent;
     border-radius: var(--radius-card);
     background: var(--color-rose);
     cursor: pointer;
     box-shadow: var(--shadow-card);
-    transition: border-color 200ms;
+    transition: border-color var(--motion-time) ease-out;
   }
   .level-card:hover,
   .level-card:has(:focus-visible),
@@ -73,7 +73,8 @@
     border-color: white;
   }
   .level-card :global(.check) {
-    opacity: 0.45;
+    opacity: 0.3;
+    transition: opacity var(--motion-time) ease-out;
   }
   .level-card.active :global(.check) {
     opacity: 1;

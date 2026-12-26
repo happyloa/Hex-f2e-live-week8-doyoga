@@ -6,7 +6,7 @@
 
 <div class="shell">
   <PageHeading title="立即預約" class="mb-6 font-normal md:mb-4" />
-  <ol class="steps" class:details={current === 2} aria-label="預約進度">
+  <ol class={['steps', { chosen: current > 1 }]} aria-label="預約進度">
     {#each steps as step, index (step)}
       <li aria-current={index + 1 === current ? 'step' : undefined}>
         {#if index === 0 && back}
@@ -60,13 +60,16 @@
       gap: 30px;
       max-width: 330px;
     }
-    .steps.details {
-      margin-bottom: 48px;
+    .steps.chosen {
+      margin-bottom: 24px;
     }
   }
   @media (min-width: 1024px) {
     .steps {
       max-width: 540px;
+    }
+    .steps.chosen {
+      margin-bottom: 32px;
     }
   }
 </style>

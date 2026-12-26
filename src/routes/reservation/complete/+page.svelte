@@ -1,10 +1,10 @@
 <script lang="ts">
-  import ChevronDown from '@lucide/svelte/icons/chevron-down';
-  import CircleCheck from '@lucide/svelte/icons/circle-check';
   import { findCourse } from '#lib/content.ts';
   import { getBooking, selectionHref, selectionLabel } from '#lib/reservation/booking.svelte.ts';
   import BookingSteps from '#lib/reservation/BookingSteps.svelte';
   import Button from '#lib/ui/Button.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
+
   const booking = getBooking();
   const receipt = $derived(booking.receipt);
   const course = $derived(findCourse(receipt?.selection.course));
@@ -18,19 +18,19 @@
     back={receipt ? selectionHref('/reservation', receipt.selection) : '/reservation'}
   />
   {#if receipt}
-    <div class="shell text-brand md:max-w-[450px] md:max-lg:-mt-2 lg:max-w-142.5">
+    <div class="shell text-brand md:max-w-112.5 lg:max-w-135">
       <div class="mb-8 text-center" role="status">
-        <CircleCheck size={42} class="mx-auto mb-[22px]" aria-hidden="true" />
+        <Icon name="check" size={48} class="mx-auto mb-4" />
         <p class="text-lead">已完成預約，以下是您的預約資訊:</p>
       </div>
       <details class="receipt rounded-control outline outline-rose -outline-offset-1" open>
         <summary
-          class="flex list-none items-center justify-between gap-2 rounded-t-control bg-brand px-5 py-4 text-white"
+          class="flex list-none items-center justify-between gap-2 rounded-t-control bg-brand py-3 pr-3 pl-5 text-white"
         >
-          預約資訊<ChevronDown size={20} aria-hidden="true" />
+          預約資訊<Icon name="expand" size={32} />
         </summary>
         <div class="grid gap-2 px-5 py-4 break-words">
-          <p class="mb-2">
+          <p class="mb-2 flex flex-wrap items-baseline gap-x-2 font-medium">
             您預約的是 <span class="text-lead text-rose">{selectionLabel(receipt.selection)}</span>
           </p>
           {#if course}<p>課程：{course.title}</p>{/if}
@@ -42,13 +42,13 @@
           <p>手機號碼：{receipt.phone}</p>
         </div>
       </details>
-      <div class="mx-auto mt-6 max-w-87.5 md:max-w-[330px] lg:max-w-87.5">
+      <div class="mx-auto mt-6 max-w-87.5 md:max-lg:max-w-82.5">
         <h2 class="text-center text-lead">上課注意事項</h2>
         <p class="mt-2">
           第一次上課請提前 10-15 分鐘至櫃檯報到，請攜帶毛巾、水，穿著運動服、乾淨室內運動鞋。<br
           />如欲更改體驗時間請提前通知我們喔！
         </p>
-        <Button href="/" class="mt-8 w-full text-xl">返回首頁</Button>
+        <Button href="/" class="mt-8 w-full text-lead">返回首頁</Button>
       </div>
     </div>
   {:else}
@@ -64,7 +64,7 @@
     rotate: -90deg;
   }
   summary :global(svg) {
-    transition: rotate var(--motion-time);
+    transition: rotate var(--motion-time) ease-out;
   }
   summary::-webkit-details-marker {
     display: none;

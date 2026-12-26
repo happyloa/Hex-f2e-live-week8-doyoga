@@ -16,13 +16,13 @@
     <div>
       <header class="teacher-header">
         <h2 id="home-teachers" class="text-section font-medium">頂尖師資、專業教學</h2>
-        <p class="mt-1 text-lead text-brand">
+        <p class="mt-1 max-w-130 text-lead text-brand">
           強力師資，經歷豐富，協會認證。運用引導式教學，針對不同需求的人制定專屬課程。
         </p>
       </header>
       <ul class="teacher-list mt-6 grid gap-4">
         {#each homeTeachers as teacher, index (teacher.name)}
-          <li class="teacher-teaser rounded-card bg-white" class:featured={index === 0}>
+          <li class={['teacher-teaser rounded-card bg-white', { featured: index === 0 }]}>
             <img
               src="/images/shared/{teacher.image}"
               width="94"
@@ -72,9 +72,9 @@
         />
       </div>
     </div>
-    <div class="split-copy space-copy">
+    <div class="space-copy">
       <h2 id="home-space" class="text-section font-medium">舒適空間、靜心放鬆</h2>
-      <p class="mt-1 mb-6 text-lead text-brand">
+      <p class="mt-1 mb-4 max-w-111.25 text-lead text-brand lg:mb-6">
         我們都渴望平靜安穩的生活，擁有一處能夠靜心的角落，安撫每天繁雜忙碌的心。
       </p>
       <TextLink href="/surroundings" label="環境介紹" />
@@ -88,9 +88,9 @@
   {@attach reveal}
 >
   <div class="shell preview-layout">
-    <div class="split-copy">
+    <div class="preview-copy">
       <h2 id="home-courses" class="text-section font-medium">精心設計、課程多元</h2>
-      <p class="mt-1 mb-6 text-lead text-brand">
+      <p class="mt-1 mb-4 max-w-111.25 text-lead text-brand lg:mb-6">
         教師帶領多元課程，釋放壓力，與身心常見的緊繃不適溫柔和解。
       </p>
       <TextLink href="/course" label="課程介紹" />
@@ -127,18 +127,13 @@
   .teacher-teaser {
     display: flex;
     align-items: center;
-    gap: 20px;
-    min-height: 86px;
+    gap: 16px;
     padding: 16px;
   }
   .teacher-teaser img {
     width: 48px;
     height: 48px;
     border-radius: 50%;
-  }
-  .teacher-teaser.featured img {
-    width: 64px;
-    height: 64px;
   }
   .space-photos {
     display: grid;
@@ -184,9 +179,8 @@
     .preview-section {
       padding-block: 48px;
     }
-    .space-split,
-    .preview-layout {
-      gap: 8px;
+    .space-split {
+      gap: 16px;
     }
     .space-copy {
       grid-row: 1;
@@ -197,8 +191,13 @@
       width: min(450px, calc(100% - 78px));
     }
     .teacher-teaser {
+      gap: 20px;
       min-height: 116px;
-      padding: 24px;
+      padding: 24px 32px;
+    }
+    .teacher-teaser.featured {
+      min-height: 174px;
+      padding-left: 48px;
     }
     .teacher-teaser img {
       width: 68px;
@@ -256,7 +255,6 @@
       width: min(570px, calc(100% + (100vw - 528px) / 2));
     }
     .teacher-teaser.featured {
-      min-height: 174px;
       margin-left: -60px;
     }
   }
@@ -269,13 +267,8 @@
     .teacher-split > .photo-frame {
       height: 628px;
     }
-    .teacher-teaser {
-      gap: 20px;
-      padding-inline: 32px;
-    }
     .teacher-teaser.featured {
       margin-left: -95px;
-      min-height: 174px;
     }
     .space-photos {
       grid-template-columns: 350fr 160fr;
@@ -289,8 +282,8 @@
     .preview-section {
       overflow: hidden;
     }
-    .preview-layout > .split-copy {
-      padding-inline: 17.6% 10%;
+    .preview-copy {
+      padding-left: 17.6%;
     }
     .preview-gallery {
       min-width: 0;

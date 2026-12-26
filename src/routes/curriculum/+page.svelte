@@ -2,7 +2,6 @@
   import { scheduleNotes } from '#lib/content.ts';
   import { schedule, scheduleLabels, weekdays } from '#lib/current-schedule.ts';
   import PageHeading from '#lib/ui/PageHeading.svelte';
-  import SectionHeading from '#lib/ui/SectionHeading.svelte';
   import { reveal } from '#lib/motion.ts';
 </script>
 
@@ -14,9 +13,9 @@
 </svelte:head>
 
 <div class="shell pt-[var(--page-space)] pb-22 md:pb-20 lg:pb-26">
-  <PageHeading title="本月課表" class="max-md:mb-6" />
+  <PageHeading title="本月課表" class="max-md:mb-6 md:max-lg:font-normal" />
   <section class="timetable" aria-labelledby="schedule-title">
-    <h2 id="schedule-title" class="mb-2 ml-1 text-lead text-white">2021 07 月</h2>
+    <h2 id="schedule-title" class="mb-2 text-lead text-white">2021 07 月</h2>
     <p class="sr-only" id="timetable-help">在窄螢幕可水平捲動查看後面的日期。</p>
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard scrolling requires a focusable region.) -->
     <div
@@ -52,11 +51,11 @@
     </div>
   </section>
 
-  <section class="mt-8 md:mt-10" aria-labelledby="class-notes" {@attach reveal}>
-    <SectionHeading id="class-notes" title="上課須知" />
-    <ol class="notes mt-6">
+  <section class="mt-8 md:max-lg:mt-10" aria-labelledby="class-notes" {@attach reveal}>
+    <h2 id="class-notes" class="text-center text-section text-ink">上課須知</h2>
+    <ol class="notes mt-6 lg:mt-8">
       {#each scheduleNotes as note, index (note)}
-        <li class="flex items-center gap-4 md:gap-6">
+        <li class="flex items-center gap-2 md:gap-6">
           <span class="note-number" aria-hidden="true">{index + 1}.</span><span class="note-copy">
             {note}
           </span>
@@ -68,43 +67,48 @@
 
 <style>
   .timetable {
-    max-width: 920px;
-    margin-inline: auto;
-    padding: 40px 0 38px 44px;
+    margin-right: calc(-1 * var(--layout-gutter));
+    padding: 40px 0 40px 48px;
     border-radius: var(--radius-card) 0 0 var(--radius-card);
     background: var(--color-rose);
   }
   .schedule-scroll {
-    max-width: 100%;
+    padding-right: var(--layout-gutter);
     overflow-x: auto;
   }
   table {
-    border-collapse: collapse;
+    border-spacing: 0;
     table-layout: fixed;
-    width: 828px;
+    width: 824px;
     color: var(--color-brand);
     background: white;
   }
   th,
   td {
-    border-block: 1px solid var(--color-rose);
-    height: 41px;
-    padding: 7px 8px;
+    height: 40px;
+    padding: 0 8px;
     white-space: nowrap;
+  }
+  tbody th,
+  tbody td {
+    height: 41px;
+    border-top: 1px solid var(--color-rose);
   }
   th {
     font-weight: 400;
   }
   td a {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    display: block;
+    transition: color var(--motion-time) ease-out;
   }
   td a:hover {
     color: var(--color-brand-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   thead th:first-child,
   tbody th {
-    width: 90px;
+    width: 86px;
     padding-inline: 4px;
     text-align: left;
   }
@@ -124,7 +128,7 @@
   }
   .note-number {
     flex: 0 0 auto;
-    width: 24px;
+    width: 32px;
     font-weight: 700;
     font-size: 32px;
   }
@@ -133,7 +137,7 @@
     align-items: center;
     flex: 1;
     min-height: 80px;
-    padding: 12px 16px;
+    padding: 12px 15px;
     border: 1px solid var(--color-rose);
     border-radius: var(--radius-card);
   }
@@ -146,22 +150,20 @@
       gap: 24px;
       max-width: 570px;
     }
-    .note-number {
-      width: 32px;
-    }
     .note-copy {
       min-height: 56px;
-    }
-  }
-  @media (min-width: 768px) and (max-width: 1023px) {
-    .notes li:last-child {
-      gap: 8px;
+      padding-inline: 24px;
     }
   }
   @media (min-width: 1024px) {
     .timetable {
+      max-width: 920px;
+      margin-inline: auto;
       padding-right: 48px;
       border-radius: var(--radius-card);
+    }
+    .schedule-scroll {
+      padding-right: 0;
     }
     .notes {
       max-width: 730px;

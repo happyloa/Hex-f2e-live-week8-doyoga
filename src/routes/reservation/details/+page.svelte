@@ -15,7 +15,7 @@
     '睡眠品質差',
     '注意力不足',
   ];
-  const exercise = ['150 分鐘以上', '75～150 分鐘', '30～75 分鐘', '30 分鐘以下'];
+  const exercise = ['150 分鐘以上', '75~150 分鐘', '30~75 分鐘', '30 分鐘以下'];
   let { data }: PageProps = $props();
   const selection = $derived(data.selection);
   const course = $derived(findCourse(selection?.course));
@@ -68,22 +68,20 @@
     back={selection ? selectionHref('/reservation', selection) : '/reservation'}
   />
   {#if selection}
-    <p class="shell -mt-2 text-center text-brand">
-      您選擇的是 <strong class="ml-2 text-lead font-normal text-rose">
-        {selectionLabel(selection)}
-      </strong>
+    <p class="shell flex flex-wrap items-baseline justify-center gap-x-4">
+      您選擇的是 <strong class="text-lead font-normal text-rose">{selectionLabel(selection)}</strong>
     </p>
-    {#if course}<p class="shell mt-1 text-center text-brand">課程：{course.title}</p>{/if}
+    {#if course}<p class="shell mt-1 text-center">課程：{course.title}</p>{/if}
     <form
-      class="booking-form shell mt-[31px] max-w-87.5 space-y-8 text-ink md:mt-2 md:max-w-[330px] lg:mt-6 lg:max-w-87.5"
+      class="shell mt-6 max-w-87.5 space-y-8 md:max-lg:max-w-82.5 lg:mt-8"
       method="post"
       onsubmit={submit}
     >
       <fieldset>
         <legend class="mb-4">1. 是否接觸過瑜珈?</legend>
-        <div class="flex gap-7">
+        <div class="flex gap-8">
           {#each ['是', '否'] as item (item)}
-            <label class="flex cursor-pointer items-center gap-1">
+            <label class="choice">
               <input type="radio" name="experience" value={item} checked={item === '是'} required />{item}
             </label>
           {/each}
@@ -91,9 +89,9 @@
       </fieldset>
       <fieldset>
         <legend class="mb-4">2. 想改善的生活問題?</legend>
-        <div class="grid grid-cols-3 gap-y-4 gap-x-1">
+        <div class="improvements">
           {#each improvements as item (item)}
-            <label class="flex cursor-pointer items-center gap-1">
+            <label class="choice">
               <input type="checkbox" name="improvement" value={item} />{item}
             </label>
           {/each}
@@ -101,23 +99,23 @@
       </fieldset>
       <fieldset>
         <legend class="mb-4">3. 每週累積運動量約為多少？</legend>
-        <div class="grid grid-cols-2 gap-x-2 gap-y-4 md:gap-y-1">
+        <div class="exercise">
           {#each exercise as item (item)}
-            <label class="flex cursor-pointer items-center gap-1">
+            <label class="choice">
               <input type="radio" name="exercise" value={item} checked={item === exercise[0]} required />{item}
             </label>
           {/each}
         </div>
       </fieldset>
-      <div class="field date-field">
+      <div>
         <label for="booking-date">4. 上課預約報到日</label>
-        <p id="date-help" class="text-sm">
+        <p id="date-help" class="mt-1 mb-2 text-sm">
           若還沒有確定的日期，可以等待專員與您聯絡時再做詳細的諮詢哦！
         </p>
         <input
           id="booking-date"
           name="date"
-          class="control w-[118px]! px-2! uppercase"
+          class="control max-w-37 uppercase [&::-webkit-calendar-picker-indicator]:opacity-50"
           type="date"
           aria-describedby="date-help"
         />
@@ -127,7 +125,7 @@
           5. 填寫基本資料
           <span class="block">請用測試資料，送出後會顯示預約資訊。</span>
         </legend>
-        <div class="grid grid-cols-2 gap-2">
+        <div class="grid gap-x-2 gap-y-4 min-[360px]:grid-cols-2">
           <div class="field">
             <label for="booking-name">姓名</label><input
               bind:this={nameInput}
@@ -163,7 +161,7 @@
         </div>
         <div class="field">
           <label for="booking-gender">性別</label><select
-            class="control w-fit!"
+            class="control"
             id="booking-gender"
             name="gender"
           >
@@ -202,7 +200,7 @@
             </p>{/if}
         </div>
       </fieldset>
-      <Button type="submit" class="-mt-0.5 w-full text-xl" disabled={submitting}>送出</Button>
+      <Button type="submit" class="w-full text-lead" disabled={submitting}>送出</Button>
     </form>
   {:else}
     <div class="shell mt-8 max-w-87.5 rounded-card bg-sand p-6 text-center text-brand">
@@ -216,29 +214,81 @@
   .details-page {
     padding-bottom: 88px;
   }
-  .date-field {
-    gap: 7px;
-    color: var(--color-ink);
+  .improvements,
+  .exercise {
+    display: grid;
+    gap: 16px 12px;
   }
-  .booking-form .control {
-    min-height: 36px;
-    padding-block: 5px;
-    line-height: 24px;
+  .improvements {
+    grid-template-columns: repeat(auto-fill, 100px);
+  }
+  .exercise {
+    grid-template-columns: repeat(2, 134px);
+  }
+  .choice {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .choice input {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    appearance: none;
+    border: 1px solid var(--color-rose);
+    border-radius: 3px;
+    background: var(--color-paper);
+    cursor: inherit;
+    transition: background var(--motion-time) ease-out;
+  }
+  .choice input[type='radio'] {
+    border-radius: 50%;
+  }
+  .choice input:checked {
+    background: var(--color-rose);
+  }
+  .choice input[type='radio']:checked::before {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-paper);
+    content: '';
+  }
+  .choice input[type='checkbox']:checked::before {
+    width: 5px;
+    height: 9px;
+    margin-top: -2px;
+    border: solid var(--color-paper);
+    border-width: 0 2px 2px 0;
+    rotate: 45deg;
+    content: '';
+  }
+  @media (forced-colors: active) {
+    .choice input {
+      appearance: auto;
+    }
   }
   @media (min-width: 768px) {
     .details-page {
       padding-bottom: 80px;
+    }
+    .improvements {
+      column-gap: 15px;
+    }
+    .exercise {
+      row-gap: 4px;
     }
   }
   @media (min-width: 1024px) {
     .details-page {
       padding-bottom: 104px;
     }
-  }
-  input[type='radio'],
-  input[type='checkbox'] {
-    accent-color: var(--color-rose);
-    margin: 0;
-    flex: 0 0 auto;
+    .improvements {
+      column-gap: 16px;
+    }
   }
 </style>

@@ -1,9 +1,6 @@
 <script lang="ts">
-  import ArrowRight from '@lucide/svelte/icons/arrow-right';
-  import CircleCheck from '@lucide/svelte/icons/circle-check';
-  import Menu from '@lucide/svelte/icons/menu';
-  import Star from '@lucide/svelte/icons/star';
   import Button from '#lib/ui/Button.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
   import PageHeading from '#lib/ui/PageHeading.svelte';
   import TextLink from '#lib/ui/TextLink.svelte';
 
@@ -58,7 +55,7 @@
         <img src="/images/shared/logo-white.webp" width="96" height="31" alt="DOYOGA 白色標誌" />
       </div>
       <div class="flex flex-wrap gap-4" aria-label="選單、下一步、完成與評分圖示" role="img">
-        <Menu /><ArrowRight /><CircleCheck /><Star />
+        <Icon name="menu" /><Icon name="arrow" /><Icon name="check" /><Icon name="star" />
       </div>
     </div>
   </section>

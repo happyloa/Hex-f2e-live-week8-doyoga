@@ -21,7 +21,7 @@
       <h3 class="text-section font-medium text-white">{course.title}</h3>
       <p>授課老師：{course.teacher}</p>
     </div>
-    <span class="course-chip absolute top-[-10px] left-6">60 min</span>
+    <span class="course-chip absolute -top-3.5 left-6">60 min</span>
   </a>
 </article>
 
@@ -32,7 +32,7 @@
   }
   .course-card :global(img) {
     border-radius: var(--radius-card);
-    transition: filter 260ms;
+    transition: filter var(--motion-time) ease-out;
   }
   .course-card:hover :global(img) {
     transform: none;

@@ -84,11 +84,11 @@
       <h2 id="featured-course" class="text-section font-medium">
         本月限定課程 - {featuredCourse.title}
       </h2>
-      <div class="mt-1 flex flex-wrap items-center gap-2 text-brand">
+      <div class="flex flex-wrap items-center gap-2 text-brand">
         <p>授課老師：{featuredCourse.teacher}</p>
-        <span class="course-chip">60 min</span>
+        <span class="course-chip bg-brand!">60 min</span>
       </div>
-      <p class="featured-description mt-[13px] mb-4 text-brand">
+      <p class="featured-description my-4 text-brand">
         {#each aerialDescription as line (line)}{line}<br />{/each}
       </p>
       <Button
@@ -97,7 +97,7 @@
           level: featuredCourse.level,
           course: featuredCourse.id,
         })}
-        class="text-xl"
+        class="text-lead"
       >
         立即預約
       </Button>
@@ -105,13 +105,13 @@
   </section>
 </div>
 
-<div class="bg-rose py-5">
+<div class="@container bg-rose py-5">
   <form class="shell search-form" role="search" onsubmit={search}>
     <label for="search-course" class="sr-only">搜尋課程</label>
     <div class="flex min-w-0">
       <input
         id="search-course"
-        class="control min-w-0 rounded-r-none! border-white!"
+        class="control min-w-0 rounded-r-none! [&:placeholder-shown::-webkit-search-cancel-button]:hidden"
         type="search"
         placeholder="請輸入要搜尋的課程"
         bind:value={searchInput}
@@ -120,14 +120,14 @@
         }}
       />
       <button
-        class="shrink-0 rounded-r bg-brand px-2 text-white hover:bg-brand-dark sm:px-3"
+        class="shrink-0 rounded-r bg-brand px-3 text-white transition-colors duration-300 hover:bg-brand-dark"
         type="submit"
       >
         搜尋
       </button>
     </div>
     <label for="filter-course" class="sr-only">課程類型</label>
-    <select class="control filter" id="filter-course" bind:value={level}>
+    <select class="control filter w-full" id="filter-course" bind:value={level}>
       <option value="">全部課程</option>
       {#each levels as item (item.id)}<option value={item.id}>{item.name}課程</option>{/each}
     </select>
@@ -161,7 +161,7 @@
   <aside class="course-notes text-brand" {@attach reveal}>
     <h2 class="mb-2 text-lead">DOYOGA 上課須知：</h2>
     <ul class="space-y-1">
-      {#each courseNotes as note (note)}<li>{note}</li>{/each}
+      {#each courseNotes as note (note)}<li class="md:whitespace-pre-line">{note}</li>{/each}
     </ul>
   </aside>
 </section>
@@ -182,14 +182,9 @@
     grid-template-columns: minmax(0, 1fr) 106px;
     gap: 8px;
   }
-  .search-form .control {
-    height: 36px;
-    min-height: 36px;
-    padding-block: 4px;
-    line-height: 24px;
-  }
   .filter {
-    width: auto;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 6 11'%3E%3Cpath fill='%23c0a4a5' d='M0 4h6L3 0zM0 7h6l-3 4z'/%3E%3C/svg%3E");
+    background-size: 6px 11px;
   }
   .catalog {
     display: grid;
@@ -198,6 +193,11 @@
   .course-grid {
     display: grid;
     gap: 30px;
+  }
+  @container (max-width: 374px) {
+    .search-form {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
   @media (min-width: 768px) {
     .featured {
@@ -234,7 +234,7 @@
     .catalog {
       grid-template-columns: minmax(0, 825fr) minmax(0, 255fr);
       gap: 30px;
-      padding-bottom: 72px;
+      padding-bottom: 64px;
     }
     .course-grid {
       grid-template-columns: minmax(0, 350fr) minmax(0, 65fr) minmax(0, 350fr);
@@ -262,7 +262,6 @@
     }
     .catalog {
       row-gap: 40px;
-      padding-bottom: 72px;
     }
   }
 </style>

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import ArrowRight from '@lucide/svelte/icons/arrow-right';
+  import Icon from './Icon.svelte';
   let { href, label }: { href: string; label: string } = $props();
 </script>
 
-<a class="text-link" {href}>{label}<ArrowRight size={22} aria-hidden="true" /></a>
+<a class="text-link" {href}>{label}<Icon name="arrow" /></a>

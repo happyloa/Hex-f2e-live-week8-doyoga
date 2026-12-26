@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import ChevronDown from '@lucide/svelte/icons/chevron-down';
   import { findCourse, plans, reservationNotes } from '#lib/content.ts';
   import type { LevelId, PlanId } from '#lib/content.ts';
   import Button from '#lib/ui/Button.svelte';
+  import Icon from '#lib/ui/Icon.svelte';
   import BookingSteps from '#lib/reservation/BookingSteps.svelte';
   import LevelPicker from '#lib/reservation/LevelPicker.svelte';
   import PlanCard from '#lib/reservation/PlanCard.svelte';
@@ -60,13 +60,15 @@
     <div class="grid gap-4 md:gap-6 lg:grid-cols-3 lg:gap-[30px]">
       {#each plans as plan (plan.id)}
         <div
-          class:hidden={Boolean(selection && selection.plan !== plan.id)}
-          class="h-full lg:block! [&>article]:h-full"
+          class={[
+            'h-full lg:block! [&>article]:h-full',
+            { hidden: selection && selection.plan !== plan.id },
+          ]}
         >
           <PlanCard
             {plan}
-            booking
             selected={selection?.plan === plan.id}
+            dark={!selection}
             priority={plan.id === (selection?.plan ?? plans[0].id)}
             onclick={() => choosePlan(plan.id)}
           />
@@ -75,13 +77,13 @@
     </div>
     {#if selection}
       <div
-        class="my-6 flex justify-center gap-3 text-brand lg:my-4 lg:grid lg:min-h-10 lg:grid-cols-3 lg:gap-[30px]"
+        class="my-4 flex justify-center text-brand lg:grid lg:grid-cols-3 lg:gap-[30px]"
       >
-        <ChevronDown
-          size={24}
+        <Icon
+          name="drop"
+          size={40}
           class="lg:justify-self-center"
           style={`grid-column: ${plans.findIndex((plan) => plan.id === selection?.plan) + 1}`}
-          aria-hidden="true"
         />
       </div>
     {/if}
@@ -91,25 +93,26 @@
     <div bind:this={levelBlock} tabindex="-1" class="scroll-mt-4">
       <LevelPicker selected={selection.level} onchange={chooseLevel} />
     </div>
-    <div class="shell mt-10 text-center text-brand md:max-lg:mt-8" aria-live="polite">
+    <div class="shell mt-8 text-center text-brand lg:mt-10" aria-live="polite">
       <p>您選擇的是</p>
-      <p class="mt-1 text-lead underline underline-offset-4">{selectionLabel(selection)}</p>
+      <p class="mt-1 text-lead underline decoration-rose decoration-2 underline-offset-6">
+        {selectionLabel(selection)}
+      </p>
       {#if course}<p class="mt-1 text-sm">課程：{course.title}</p>{/if}
     </div>
   {/if}
 
   <section
-    class="reservation-notes shell max-w-[445px] text-brand"
-    class:has-selection={Boolean(selection)}
+    class={['reservation-notes shell max-w-[445px] text-brand', { 'has-selection': selection }]}
     aria-labelledby="reservation-notes"
   >
-    <h2 id="reservation-notes" class="mb-4 text-center text-section font-medium">預約須知</h2>
+    <h2 id="reservation-notes" class="mb-4 text-center text-section">預約須知</h2>
     <ol class="list-inside list-decimal space-y-1">
       {#each reservationNotes as note (note)}<li>{note}</li>{/each}
     </ol>
     {#if selection}<Button
         href={selectionHref('/reservation/details', selection)}
-        class="mx-auto mt-8 flex! w-full max-w-87.5 text-xl"
+        class="mx-auto mt-8 flex! w-full max-w-87.5 text-lead md:max-lg:max-w-52.5"
       >
         繼續預約
       </Button>{/if}
@@ -120,15 +123,9 @@
   .reservation-notes {
     margin-top: 40px;
   }
-  .reservation-notes.has-selection {
-    margin-top: 32px;
-  }
   @media (min-width: 768px) {
-    .reservation-notes {
+    .reservation-notes:not(.has-selection) {
       margin-top: 48px;
-    }
-    .reservation-notes.has-selection {
-      margin-top: 40px;
     }
   }
   @media (min-width: 1024px) {

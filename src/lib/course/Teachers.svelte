@@ -6,7 +6,7 @@
 </script>
 
 <section
-  class="teacher-section border-t border-rose"
+  class="teacher-section border-t border-brand"
   aria-labelledby="course-teachers"
   {@attach reveal}
 >
@@ -15,7 +15,14 @@
     <ul class="teacher-track" bind:this={track}>
       {#each teachers as teacher, index (teacher.name)}
         <li class="teacher-card {index % 2 ? 'bg-brand' : 'bg-rose'}">
-          <img src="/images/shared/{teacher.image}" width="96" height="96" alt="" loading="lazy" />
+          <img
+            class={index % 2 ? 'border-rose' : 'border-brand'}
+            src="/images/shared/{teacher.image}"
+            width="96"
+            height="96"
+            alt=""
+            loading="lazy"
+          />
           <h3 class="text-lead text-white">{teacher.name} 老師</h3>
           <p class="mt-1">教學經歷 {teacher.years} 年</p>
           <blockquote class="my-4 text-left font-light whitespace-pre-line">“{teacher.quote}”</blockquote>
@@ -49,9 +56,10 @@
   }
   .teacher-card img {
     position: absolute;
-    top: -48px;
+    top: -47px;
     left: 50%;
     translate: -50%;
+    border-width: 4px;
     border-radius: 50%;
   }
   @media (min-width: 768px) {
@@ -71,7 +79,7 @@
   }
   @media (min-width: 1024px) {
     .teacher-section {
-      padding-bottom: 65px;
+      padding-block: 40px 65px;
     }
     .teacher-track {
       padding-top: 79px;

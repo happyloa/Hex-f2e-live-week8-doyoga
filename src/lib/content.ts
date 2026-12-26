@@ -11,7 +11,6 @@ export const courses = [
     teacher: 'Carol Tang',
     image: 'basic',
     level: 'basic',
-    detail: '從站姿、坐姿與呼吸開始，熟悉瑜珈的基礎動作和身體順位，循序練習柔軟度、穩定度與平衡。',
   },
   {
     id: 'iyengar',
@@ -88,7 +87,6 @@ export const featuredCourse = {
   teacher: 'Carol Tang',
   image: 'aerial',
   level: 'basic',
-  detail: `${aerialDescription.slice(0, 3).join('，')}。${aerialDescription[3]}。${aerialDescription.slice(4).join('，')}。`,
 } as const;
 
 export type Course = (typeof courses)[number] | typeof featuredCourse;
@@ -105,7 +103,7 @@ export const courseNotes = [
   '運動中請穿著有彈性、吸汗、透氣為原則的衣物，盡量穿著較貼身的運動衣，以便教練指導與自我矯正。',
   '運動中切記補充適當的水分、保持腹式呼吸，以鼻吸氣，以口呼氣為原則。',
   '運動中請保持微收小腹的原則，肩膀放鬆、頭頂向上延伸，請跟隨教練指示，配合呼吸一步步的確實練習。',
-  '運動過程中若感到任何不適，請馬上停止且與老師商量討論。若懷孕或特殊疾病請先告知。',
+  '運動過程中若感到任何不適，請馬上停止且與老師商量討論。\n若懷孕或特殊疾病請先告知。',
 ];
 
 const ryt = '美國瑜珈聯盟 RYT200 小時師資認證';
@@ -135,14 +133,14 @@ export const teachers = [
   {
     name: 'Kuzuha',
     years: 3,
-    image: 'teacher-3.webp',
-    quote: '瑜珈是一種生活態度，學習平衡不強求，堅持不放棄，修煉心靈活在當下。',
+    image: 'teacher-4.webp',
+    quote: '瑜珈是一種生活態度，\n學習平衡不強求，堅持不放棄，\n修煉心靈活在當下。',
     credentials: certifications,
   },
   {
     name: 'Asa Ifrit',
     years: 5,
-    image: 'teacher-4.webp',
+    image: 'teacher-3.webp',
     quote:
       '帶著懵懂和好奇開始了瑜珈的探索。\n追隨印度瑜珈大師 Atui Shri 學習呼吸控制和冥想以及完成瑜珈大師宋光明師資培訓。',
     credentials: [ryt, 'AshtangsTTC50小時認證'],
